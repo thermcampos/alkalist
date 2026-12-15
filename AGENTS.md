@@ -4,7 +4,7 @@ This document helps AI agents work effectively in the AlkaList codebase.
 
 ## Project Overview
 
-AlkaList is a Portuguese-language web application for tracking alkaline and acidic foods for the alkaline diet. It's a single-page Next.js app with a searchable food database and filtering capabilities.
+AlkaList is a Portuguese-language web application for tracking alkaline and acidic foods for the alkaline diet. It's a multi-page static Next.js app: landing page, diets, detox, shopping list, and a searchable food database.
 
 **Tech Stack:** Next.js 15 + React 19 + TypeScript + Tailwind CSS v4 + shadcn/ui
 
@@ -36,20 +36,24 @@ npm run lint             # Run Next.js ESLint
 ```
 src/
 ├── app/                    # Next.js App Router pages
-│   ├── page.tsx           # Main search/filter page (client component)
-│   ├── layout.tsx         # Root layout with Geist fonts, dark mode
-│   ├── globals.css        # Tailwind v4 theme tokens (CSS-first config)
-│   └── food-complete-list.ts  # Food data array (extends over time)
-├── components/ui/         # shadcn/ui components (auto-generated)
-│   ├── card.tsx
-│   ├── dialog.tsx
-│   ├── input.tsx
-│   ├── radio-group.tsx
-│   └── separator.tsx
+│   ├── page.tsx           # Landing page linking to the sections
+│   ├── foods/page.tsx     # Food search/filter (client component, supports ?filter=)
+│   ├── diets/page.tsx     # Alkaline, Vegan, Keto (accordions)
+│   ├── detox/page.tsx     # Detox info (accordions) + link to foods?filter=treatment
+│   ├── shopping/page.tsx  # Recommended products/brands with links
+│   ├── layout.tsx         # Root layout: header nav, footer, dark mode
+│   └── globals.css        # Tailwind v4 theme tokens (CSS-first config)
+├── components/
+│   ├── ui/                # shadcn/ui components (auto-generated)
+│   └── site-header.tsx, site-footer.tsx, page-container.tsx, topic-accordion.tsx
+├── content/               # Editable content (SME): foods.ts, diets.ts, detox.ts, shopping.ts
 ├── lib/
-│   └── utils.ts           # cn() helper for Tailwind class merging
+│   ├── utils.ts           # cn() helper for Tailwind class merging
+│   └── nav.ts             # Top nav links
 └── types/
-    └── food.ts            # Food type definitions
+    ├── food.ts            # Food type definitions
+    └── content.ts         # ContentTopic / ShoppingItem types
+```
 
 public/
 ├── icons/                 # UI icons
@@ -61,9 +65,9 @@ public/
 ## Architecture & Patterns
 
 ### App Structure
-- **Single-page application** - All functionality in `page.tsx` (search, filter, modal dialog)
+- **Multi-page static site** - One route per section; shared header nav in `layout.tsx` (every section is 1 click away)
 - **Client-side rendering** - `page.tsx` uses `'use client'` for React state/interactivity
-- **Static data** - Food list lives in `food-complete-list.ts`, imported directly
+- **Static data** - All page content lives in `src/content/*.ts` (plain TS, edited later by the SME), imported directly
 
 ### Data Model
 ```typescript
@@ -88,7 +92,7 @@ type Food = {
 - **CSS variables** - Theme tokens defined in `:root` and `.dark` blocks
 
 ### Base Path Handling
-When referencing images or assets in production, use pattern from `page.tsx:34`:
+When referencing images or assets in production, use pattern from `foods/page.tsx`:
 ```typescript
 const basePath = process.env.NODE_ENV === 'production' ? '/alkalist' : ''
 // Then: `${basePath}/icons/info-icon.png`
@@ -174,7 +178,7 @@ If adding tests:
 ## Common Tasks
 
 ### Adding New Foods
-Edit `src/app/food-complete-list.ts`:
+Edit `src/content/foods.ts`:
 ```typescript
 { name: "Food Name", type: "alkaline", comment: "Description", link: "https://..." }
 ```
@@ -249,5 +253,5 @@ export { Component }
 ### New Food Type Extension
 If adding fields to `Food` type, update:
 1. `src/types/food.ts` - Type definition
-2. `src/app/food-complete-list.ts` - All entries
+2. `src/content/foods.ts` - All entries
 3. `src/app/page.tsx` - UI to display new field (if needed)

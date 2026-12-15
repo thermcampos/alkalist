@@ -1,6 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,11 +16,14 @@ const geistMono = Geist_Mono({
 
 const basePath = process.env.NODE_ENV === 'production' ? '/alkalist' : ''
 
+export const viewport: Viewport = {
+  themeColor: '#0a0a0a',
+}
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://rmcampos.github.io/'),
   title: "AlkaList",
   description: "Saiba o que comer e evitar na dieta alcalina.",
-  themeColor: '#0a0a0a',
   icons: {
     icon: `${basePath}/favicon-32x32.png`,
     apple: `${basePath}/icon-192.png`,
@@ -48,11 +53,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="pt-BR" className="dark">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
       >
-        {children}
+        <SiteHeader />
+        <main className="min-h-screen w-full flex flex-col items-center">{children}</main>
+        <SiteFooter />
       </body>
     </html>
   );
