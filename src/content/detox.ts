@@ -32,6 +32,7 @@ export const detoxTopics: ContentTopic[] = [
         heading: "Lista de agentes",
         paragraphs: [
           "Estes complementos naturais trabalham em sinergia para purificar o organismo, fortalecer o sistema imunológico e promover o equilíbrio alcalino do corpo.",
+          "Confira a seção de Lista de Compras para saber mais sobre cada um."
         ],
         bullets: [
           "Zeólita: rocha vulcânica que absorve metais pesados e toxinas através da sua estrutura microporosa.",
