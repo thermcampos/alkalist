@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: '3'
+
+tasks:
+  default:
+    desc: List all available commands
+    cmd: task -l
+    silent: true
+
+  build:
+    desc: Build the app for production
+    cmd: npm run build
+
+  lint:
+    desc: Run oxlint
+    cmd: npm run lint
+
+  lint:fix:
+    desc: Run oxlint and fix fixable issues
+    cmd: npm run lint:fix
+
