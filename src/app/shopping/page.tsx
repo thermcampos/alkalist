@@ -11,11 +11,9 @@ export default function ShoppingPage() {
         {shoppingList.map((item) => (
           <Card key={item.name}>
             <CardContent className="p-6 flex flex-col gap-2">
-              <div className="flex flex-wrap justify-between items-baseline gap-2">
-                <span className="text-lg font-medium">{item.name}</span>
-                <span className="text-sm text-muted-foreground">{item.brand}</span>
-              </div>
+              <span className="text-lg font-medium">{item.name}</span>
               <p className="text-muted-foreground">{item.comment}</p>
+              <span className="font-bold">{item.brand}</span>
               <a
                 href={item.link}
                 target="_blank"
