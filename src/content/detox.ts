@@ -11,7 +11,7 @@ export const detoxTopics: ContentTopic[] = [
     summary: "Remoção de metais pesados e toxinas acumuladas ao longo do tempo.",
     sections: [
       {
-        heading: "Visão geral",
+        heading: "Visão geral e um protocolo simples e genérico",
         paragraphs: [
           "Em resumo, desintoxicar o corpo é a remoção de toxinas, metais pesados como alumínio, mercúrio, chumbo e outros organismos, como parasitas, que favorecem o surgimento de doenças e contribuem para problemas metabólicos. Estes elementos podem se acumular no organismo ao longo do tempo, causando diversos problemas.",
           "Existem diversos textos e formatos que oferecem protocolos e rotinas para desintoxicação para inúmeros fins. Por isso é importante conhecer suas necessidades, e ter um acompanhamento profissional de um nutricionista ou médico que possa guiar no processo de limpeza.",
