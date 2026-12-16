@@ -17,6 +17,16 @@ export default function DetoxPage() {
           Ver alimentos da limpeza
         </Link>
       </div>
+
+      <div className="mt-8 p-6 w-full rounded-lg bg-muted/50 text-center">
+        <p className="mb-3 text-muted-foreground">
+          Listamos também os suplementos e marcas que recomendamos por serem sérias e confiáveis. Lembrando que
+          não recebemos nenhum tipo de comissão ou patrocínio.
+        </p>
+        <Link href="/shopping" className="font-medium text-blue-500 hover:text-blue-700 underline">
+          Ver lista de compra
+        </Link>
+      </div>
     </PageContainer>
   )
 }

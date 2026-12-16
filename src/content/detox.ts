@@ -11,15 +11,31 @@ export const detoxTopics: ContentTopic[] = [
     summary: "Remoção de metais pesados e toxinas acumuladas ao longo do tempo.",
     sections: [
       {
-        heading: "Visão geral",
+        heading: "Visão geral e um protocolo simples e genérico",
         paragraphs: [
-          "A remoção de metais pesados como alumínio, mercúrio, chumbo e outros é essencial para a saúde. Estes elementos podem se acumular no organismo ao longo do tempo, causando diversos problemas.",
-          "A desintoxicação natural ajuda a eliminar estas toxinas e restaurar o equilíbrio corporal.",
+          "Em resumo, desintoxicar o corpo é a remoção de toxinas, metais pesados como alumínio, mercúrio, chumbo e outros organismos, como parasitas, que favorecem o surgimento de doenças e contribuem para problemas metabólicos. Estes elementos podem se acumular no organismo ao longo do tempo, causando diversos problemas.",
+          "Existem diversos textos e formatos que oferecem protocolos e rotinas para desintoxicação para inúmeros fins. Por isso é importante conhecer suas necessidades, e ter um acompanhamento profissional de um nutricionista ou médico que possa guiar no processo de limpeza.",
+          "Aqui vamos sugerir um protocolo simples, genérico, por um período de 30 dias, onde o foco será:",
+          "Potencializar o corpo a limpar-se e auto regular-se através do consumo de alguns suplementos",
+          "Reduzir a inflamação em geral ao consumir apenas alimentos alcalinos",
+          "Aumentar o consumo dos chamados super-alimentos (como semente de chia, chlorella, spirulina, magnésio, e etc).",
         ],
       },
       {
         heading: "Período de limpeza",
-        paragraphs: ["Durante a limpeza, recomenda-se em torno de 80% de alimentos alcalinos e 20% de ácidos."],
+        paragraphs: [
+          "Durante o período de limpeza é importante ingerir apenas alimentos alcalinos, para ver a lista, clique em 'Alimentos' no topo da página, e selecione 'Alcalinos'",
+          "É importante também lembrar que o ser humano não é apenas o que ingerimos, mas o que pensamos e sentimos. Por isso recomendamos momentos de conexão consigo mesmo, visitas frequentes a natureza, ou mesmo uma praça perto de casa, e se possível, maior exposição a luz do sol no período da manhã.",
+          "Por 30 dias, faça uso diário de:",
+          "Carvão vegetal ativado (em cápsula)",
+          "Zeólita (em pó, misturado com água filtrada)",
+          "Magnésio (em cápsula)",
+          "Chlorella ou Spirulina (cápsula ou pó misturado em sucos)",
+          "Semente de chia (com frutas ou sucos)",
+          "Prata coloidal (líquido diluído em água filtrada)",
+          "Todos estes itens estão listados em 'Lista de compras' no topo da página.",
+          "Abaixo estão listados estes agentes de limpeza."
+        ],
       },
     ],
   },
@@ -32,6 +48,7 @@ export const detoxTopics: ContentTopic[] = [
         heading: "Lista de agentes",
         paragraphs: [
           "Estes complementos naturais trabalham em sinergia para purificar o organismo, fortalecer o sistema imunológico e promover o equilíbrio alcalino do corpo.",
+          "Confira a seção de Lista de Compras para saber mais sobre cada um."
         ],
         bullets: [
           "Zeólita: rocha vulcânica que absorve metais pesados e toxinas através da sua estrutura microporosa.",
